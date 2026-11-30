@@ -1,0 +1,43 @@
+# Compiled Java / Maven artifacts
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# Maven wrapper / local overrides
+.mvn/timing.properties
+
+# H2 local database files (if file-based mode is ever used)
+*.mv.db
+*.trace.db
+
+# Node.js / React / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/.vite/
+*.local
+
+# Environment & secrets (never commit real keys or local overrides)
+.env
+.env.*
+!.env.example
+
+# IDE & Editor files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+

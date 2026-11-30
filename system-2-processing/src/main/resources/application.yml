@@ -1,0 +1,28 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: system-2-processing
+  datasource:
+    url: jdbc:h2:mem:bankingdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    show-sql: false
+
+app:
+  security:
+    # 32-character AES-256 demo key; override via BANK_CARD_ENCRYPTION_KEY in non-local environments.
+    card-encryption-key: ${BANK_CARD_ENCRYPTION_KEY:demo-bank-32byte-aes-key-2026!!!}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+
+logging:
+  level:
+    com.bank.processing: INFO
+

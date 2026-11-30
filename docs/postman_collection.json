@@ -1,0 +1,122 @@
+{
+  "info": {
+    "name": "Simplified Banking System POC",
+    "description": "Postman collection for System 1 (Transaction Routing :8081) and System 2 (Card Validation & Processing :8082).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "System 1 - Top-Up (Success)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"card_number\": \"4111111111111111\",\n  \"pin\": \"1234\",\n  \"amount\": 100.00,\n  \"type\": \"topup\"\n}"
+        },
+        "url": "http://localhost:8081/transaction"
+      }
+    },
+    {
+      "name": "System 1 - Withdraw (Success)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"card_number\": \"4111111111111111\",\n  \"pin\": \"1234\",\n  \"amount\": 50.00,\n  \"type\": \"withdraw\"\n}"
+        },
+        "url": "http://localhost:8081/transaction"
+      }
+    },
+    {
+      "name": "System 1 - Unsupported Card Range (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"card_number\": \"5111111111111111\",\n  \"pin\": \"1234\",\n  \"amount\": 50.00,\n  \"type\": \"withdraw\"\n}"
+        },
+        "url": "http://localhost:8081/transaction"
+      }
+    },
+    {
+      "name": "System 2 - Direct Process (POST /process)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"card_number\": \"4222222222222222\",\n  \"pin\": \"5678\",\n  \"amount\": 25.00,\n  \"type\": \"topup\"\n}"
+        },
+        "url": "http://localhost:8082/process"
+      }
+    },
+    {
+      "name": "System 2 - Customer Balance (alice)",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "alice", "type": "string" },
+            { "key": "password", "value": "password123", "type": "string" }
+          ]
+        },
+        "url": "http://localhost:8082/balance"
+      }
+    },
+    {
+      "name": "System 2 - Customer Transactions (alice)",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "alice", "type": "string" },
+            { "key": "password", "value": "password123", "type": "string" }
+          ]
+        },
+        "url": "http://localhost:8082/transactions"
+      }
+    },
+    {
+      "name": "System 2 - Admin Dashboard (admin)",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "admin", "type": "string" },
+            { "key": "password", "value": "admin123", "type": "string" }
+          ]
+        },
+        "url": "http://localhost:8082/admin/dashboard"
+      }
+    },
+    {
+      "name": "System 2 - Admin All Transactions (admin)",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "admin", "type": "string" },
+            { "key": "password", "value": "admin123", "type": "string" }
+          ]
+        },
+        "url": "http://localhost:8082/admin/transactions"
+      }
+    }
+  ]
+}
+
